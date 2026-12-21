@@ -1,0 +1,23 @@
+modules:
+  jira:globalPage:
+    - key: backlog-cleaner-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Backlog Cleaner
+      route: backlog-cleaner
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
